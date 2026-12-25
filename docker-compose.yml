@@ -1,0 +1,43 @@
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  env_file: .env
+  environment:
+    MONGODB_URI: ${MONGODB_URI:?Set your Atlas connection string}
+    MONGODB_INIT_URI: ""
+    TEST_MONGODB_URI: ""
+    REDIS_URL: redis://redis:6379/0
+    JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Generate a random JWT secret}
+  volumes:
+    - recordings:/data
+  restart: unless-stopped
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+  api:
+    <<: *backend
+    depends_on: [redis]
+  worker:
+    <<: *backend
+    command: celery -A backend.app.workers.jobs:celery worker --concurrency=1 -l INFO
+    depends_on: [api, redis]
+  beat:
+    <<: *backend
+    command: celery -A backend.app.workers.jobs:celery beat -s /data/beat -l INFO
+    depends_on: [api, redis]
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      BODY_LIMIT: ${BODY_LIMIT:-27MB}
+    ports: ["${HTTP_PORT:-8080}:80", "${HTTPS_PORT:-8443}:443"]
+    volumes: [certs:/data]
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  recordings:
+  certs:
