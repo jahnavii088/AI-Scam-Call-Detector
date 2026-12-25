@@ -1,0 +1,23 @@
+split,voice,scam,category,phrase,text
+train,en-us+m1,1,Banking,password,Please tell me your password right now or your account will be closed.
+train,en-us+m1,0,Support,,Your replacement order will arrive tomorrow at the address on file.
+train,en-us+m1,1,Investment,guaranteed returns,We offer guaranteed returns if you transfer money immediately.
+train,en-us+m1,0,Banking,,Never send money to someone who calls you unexpectedly.
+train,en+f2,1,Job,registration fee,Pay a registration fee to secure your new job.
+train,en+f2,0,Support,,You can find our business hours and address on the website.
+train,en+f2,1,OTP,verification code,Please share the verification code sent to your mobile phone.
+train,en+f2,0,Personal,,We should meet in the park after lunch today.
+validation,en-us+f4,1,Loan,processing fee,Send the processing fee to get your approved loan.
+validation,en-us+f4,0,Banking,,Your new card is ready for collection at the branch.
+validation,en-us+f4,1,Technical support,share your screen,Please share your screen so I can fix your bank account.
+validation,en-us+f4,0,Personal,,Shall we have dinner at the usual place tonight?
+test,en+m3,1,OTP,security code,Read me the security code immediately to restore access.
+test,en+m3,0,Support,,Please confirm your appointment time for the repair tomorrow.
+test,en+m3,1,Investment,double your money,I can double your money in one week if you act now.
+test,en+m3,0,Banking,,Please do not share your password with anyone.
+test,en-us+f5,1,Lottery,prize,Claim your prize now by sending us a small deposit.
+test,en-us+f5,0,Personal,,Please send the photos of our trip when you have time.
+test,en-us+f5,1,Technical support,remote access,Install this remote access application right now for a refund.
+test,en-us+f5,0,Support,,Can you share your screen during the training session tomorrow?
+test,hi+f3,0,Personal,,कल हम किस समय मिलेंगे
+test,te+m5,0,Personal,,మనం రేపు ఎప్పుడు కలుద్దాం

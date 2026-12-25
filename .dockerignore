@@ -1,0 +1,14 @@
+.git
+.env*
+.local
+.venv
+**/__pycache__
+frontend/node_modules
+frontend/dist
+frontend/test-results
+tests
+datasets
+docs
+**/.env*
+**/*.pem
+**/*.key

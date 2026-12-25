@@ -1,0 +1,20 @@
+{$SITE_ADDRESS::80} {
+ header {
+  X-Content-Type-Options nosniff
+  Referrer-Policy no-referrer
+  X-Frame-Options DENY
+  Permissions-Policy "microphone=(), camera=()"
+ }
+ @service path /api/* /docs /docs/* /redoc /openapi.json
+ handle @service {
+  request_body {
+   max_size {$BODY_LIMIT:27MB}
+  }
+  reverse_proxy api:8000
+ }
+ handle {
+  root * /srv
+  try_files {path} /index.html
+  file_server
+ }
+}
